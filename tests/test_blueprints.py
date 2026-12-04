@@ -599,3 +599,14 @@ def test_position_clock_math():
                  title="Song", playing=False, dur=300)
     assert ctx["triple_single"] == "0", ctx["triple_single"]
 
+
+def test_early_exits_use_stop_not_false_condition():
+    # The hold branch ends early when a seek or favourite already landed.
+    # An always-false template condition does that too, but integrations
+    # such as Spook raise a "never true template" repair for every
+    # automation built from the blueprint. `stop:` ends the run the same
+    # way without the warning.
+    raw = open(NATIVE).read()
+    assert "{{ false }}" not in raw
+    assert "stop: Seek already applied" in raw
+    assert "stop: Favourite already applied" in raw

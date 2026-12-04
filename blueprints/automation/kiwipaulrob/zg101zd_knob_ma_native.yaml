@@ -672,8 +672,7 @@ actions:
                             target:
                               entity_id: "{{ latch }}"
                           - alias: Stop, the turns already landed
-                            condition: template
-                            value_template: "{{ false }}"
+                            stop: Seek already applied, not a favourite
                   # A hold arriving just after a favourite landed is the
                   # same finger still down (hue_move repeats while held),
                   # not a new press: the first waiter already favourited
@@ -691,8 +690,7 @@ actions:
                             target:
                               entity_id: "{{ latch }}"
                           - alias: Stop, the favourite already landed
-                            condition: template
-                            value_template: "{{ false }}"
+                            stop: Favourite already applied, continued hold
                   # Own the whole press: if a turn follows within the
                   # window this was a seek (the rotation runs already
                   # seeked via the latch) — suppress the favourite.
