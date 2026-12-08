@@ -57,7 +57,10 @@ blueprint:
 
     Tested on HA 2026.10.4. Minimum version 2024.6.0 (input sections).
 
-    Version 1.5 (Nov 2026). Changelog: 1.5 — the turn stamp records
+    Version 1.5.1 (Dec 2026). Changelog: 1.5.1 — hold-branch early exits use
+    stop: instead of an always-false template condition, clearing Spook's
+    "never true template" repair with no behaviour change (PR #2, thanks MrEcosse).
+    1.5 — the turn stamp records
     seeks only, so event-mode press-and-turn (whose pre-hold turns do
     volume) seeks instead of dying in milliseconds, and volume-then-hold
     favourites again; command-mode behaviour unchanged. 1.4 — hold-to-seek window is
